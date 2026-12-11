@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaPulse | Water Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a href="#overview" class="brand">
+                    <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+                    <span><b>AquaPulse</b><small>WATER INTELLIGENCE</small></span>
+                </a>
+                <button type="button" class="mobile-close-btn" id="closeSidebar" aria-label="Close navigation">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="navigation">
+                <a href="#overview" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Overview</a>
+                <a href="#scanner" class="nav-item"><i class="fa-solid fa-wave-square"></i> Acoustic scanner</a>
+                <a href="#network" class="nav-item"><i class="fa-solid fa-map-location-dot"></i> Network map</a>
+                <a href="#operations" class="nav-item">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> Field operations
+                    <span class="nav-badge" id="navQueueBadge">3</span>
+                </a>
+            </nav>
+
+            <div class="nav-label">STAGE DEMO PRESETS</div>
+            <div class="demo-box">
+                <p>Test FFT classification live:</p>
+                <button type="button" class="demo-btn leak" id="simLeakBtn">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Pressurized leak (1.42 kHz)
+                </button>
+                <button type="button" class="demo-btn traffic" id="simTrafficBtn">
+                    <i class="fa-solid fa-car"></i> Street traffic (185 Hz)
+                </button>
+                <button type="button" class="demo-btn reset" id="resetDemoBtn">
+                    <i class="fa-solid fa-rotate-left"></i> Reset demo state
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="connection-card">
+                    <span class="connection-dot"></span>
+                    <div><b>Monitoring system</b><small>Dashboard active</small></div>
+                </div>
+                <div class="sidebar-footer">BUILT FOR BENGALURU<br>SMART WATER NETWORK</div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="mobile-menu-btn" id="openSidebar" aria-label="Open navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <div class="breadcrumb">WORKSPACE / OVERVIEW</div>
+                        <h2>Network overview</h2>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <span class="system-status"><span class="live-dot"></span> System monitoring</span>
+                    <span class="header-date" id="today"></span>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">BENGALURU WATER SUPPLY &amp; SEWERAGE BOARD</p>
+                    <h1>Water network intelligence.</h1>
+                    <p>Monitor infrastructure health, identify potential leaks and coordinate field response.</p>
+                </div>
+                <div class="location-label"><i class="fa-solid fa-location-dot"></i> Bengaluru, Karnataka</div>
+            </section>
+
+            <section class="kpi-grid">
+                <article class="kpi-card">
+                    <div class="kpi-top"><span>Active leak alerts</span><i class="fa-solid fa-droplet"></i></div>
+                    <div class="kpi-value" id="activeLeaks">03</div>
+                    <div class="kpi-foot">Across monitored zones</div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-top"><span>Estimated water loss</span><i class="fa-solid fa-water"></i></div>
+                    <div class="kpi-value"><span id="waterLoss">15,450</span><small> L/day</small></div>
+                    <div class="kpi-foot">Estimated daily loss</div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-top"><span>High-risk locations</span><i
+                            class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="kpi-value" id="criticalZones">02</div>
+                    <div class="kpi-foot">Inspection priority</div>
+                </article>
+                <article class="kpi-card">
+                    <div class="kpi-top"><span>Crews dispatched</span><i class="fa-solid fa-helmet-safety"></i></div>
+                    <div class="kpi-value" id="crewsDispatched">01</div>
+                    <div class="kpi-foot">Field response logged</div>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+
+                <div class="primary-column">
+
+                    <article class="panel scanner-panel" id="scanner">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">FIELD INTELLIGENCE</span>
+                                <h3>Acoustic scan</h3>
+                                <p>Screen underground pipe conditions using short audio samples.</p>
+                            </div>
+                            <span class="sample-tag">5 SEC SAMPLE</span>
+                        </div>
+
+                        <div class="form-grid">
+                            <label>BWSSB Zone
+                                <select id="zone">
+                                    <option value="Whitefield" data-lat="12.9698" data-lng="77.7500">Whitefield</option>
+                                    <option value="Koramangala" data-lat="12.9352" data-lng="77.6245">Koramangala
+                                    </option>
+                                    <option value="Indiranagar" data-lat="12.9784" data-lng="77.6408">Indiranagar
+                                    </option>
+                                    <option value="Jayanagar" data-lat="12.9250" data-lng="77.5838">Jayanagar</option>
+                                    <option value="Marathahalli" data-lat="12.9591" data-lng="77.6974">Marathahalli
+                                    </option>
+                                    <option value="Hebbal" data-lat="13.0358" data-lng="77.5970">Hebbal</option>
+                                </select>
+                            </label>
+                            <label>Latitude<input type="number" id="lat" step="0.0001" value="12.9698"></label>
+                            <label>Longitude<input type="number" id="lng" step="0.0001" value="77.7500"></label>
+                            <label>Pipe pressure (bar)<input type="number" id="pressure" value="3.2" step="0.1"></label>
+                        </div>
+
+                        <div class="record-area" id="recordArea">
+                            <div class="record-header">
+                                <div class="record-visual">
+                                    <div class="sound-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                                    <div>
+                                        <b id="recordTitle">Ready to record</b>
+                                        <small id="recordHint">Allow microphone access when prompted.</small>
+                                    </div>
+                                </div>
+                                <span id="countdown" class="countdown">00:05</span>
+                            </div>
+                            <div class="waveform-box">
+                                <canvas id="waveformCanvas" height="68"></canvas>
+                            </div>
+                            <div class="record-actions">
+                                <button type="button" class="button primary" id="recordBtn"><i
+                                        class="fa-solid fa-circle"></i> Start recording</button>
+                                <label class="button secondary upload-label"><i class="fa-solid fa-upload"></i> Upload
+                                    WAV
+                                    <input type="file" id="audioFile" accept=".wav,audio/wav">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="result" id="result" hidden>
+                            <div class="result-header">
+                                <div>
+                                    <span class="section-kicker" id="resultBadge">LATEST SCREENING RESULT</span>
+                                    <h3 id="resultTitle">Analysis complete</h3>
+                                    <p id="resultText"></p>
+                                </div>
+                                <button type="button" class="button secondary pin-btn" id="pinToMapBtn">
+                                    <i class="fa-solid fa-map-pin"></i> Add to map &amp; queue
+                                </button>
+                            </div>
+                            <div class="result-stats">
+                                <span>Peak frequency<b id="peakFreq">—</b></span>
+                                <span>Estimated loss<b id="resultLoss">—</b></span>
+                                <span>Sinkhole risk<b id="risk">—</b></span>
+                                <span>Confidence<b id="confidence">—</b></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel map-panel" id="network">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">GEOSPATIAL MONITORING</span>
+                                <h3>Bengaluru network map</h3>
+                                <p>Geographic distribution of reported leak locations.</p>
+                            </div>
+                            <span class="sample-tag">LIVE LOCATIONS</span>
+                        </div>
+                        <div class="legend">
+                            <span><i class="legend-red"></i> High risk</span>
+                            <span><i class="legend-amber"></i> Medium risk</span>
+                            <span><i class="legend-green"></i> Dispatched</span>
+                        </div>
+                        <div id="map"></div>
+                    </article>
+
+                </div>
+
+                <aside class="secondary-column">
+
+                    <article class="panel chart-panel">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">SIGNAL REVIEW</span>
+                                <h3>Frequency spectrum</h3>
+                            </div>
+                        </div>
+                        <p class="chart-description">Compares low-frequency traffic (&lt;400 Hz) against the 500–2,500
+                            Hz leak band.</p>
+                        <canvas id="spectrumChart" height="220"></canvas>
+                        <div class="chart-key">
+                            <span><i class="traffic-key"></i> Low-frequency band</span>
+                            <span><i class="leak-key"></i> Possible leak band</span>
+                        </div>
+                    </article>
+
+                    <article class="panel queue-panel" id="operations">
+                        <div class="section-heading">
+                            <div>
+                                <span class="section-kicker">FIELD OPERATIONS</span>
+                                <h3>Repair queue</h3>
+                            </div>
+                            <span class="queue-count" id="queueCount">4 locations</span>
+                        </div>
+                        <div id="repairQueue" class="queue-list"></div>
+                    </article>
+
+                    <article class="insight-card">
+                        <div class="insight-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <b>Inspection first. Confirmation always.</b>
+                            <p>Acoustic screening supports field decisions. Physical inspection is required to confirm a
+                                leak.</p>
+                        </div>
+                    </article>
+
+                </aside>
+            </section>
+
+            <footer class="main-footer">
+                <span>AQUAPULSE <span class="footer-divider">/</span> WATER INTELLIGENCE</span>
+                <span>Smart infrastructure monitoring · Bengaluru</span>
+            </footer>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
