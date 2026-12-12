@@ -3,7 +3,7 @@
 // ==========================================
 
 // Set false when your backend is ready.
-const USE_MOCK_API = true;
+const USE_MOCK_API = false;
 const API_BASE = "http://127.0.0.1:5000";
 
 const $ = (id) => document.getElementById(id);
