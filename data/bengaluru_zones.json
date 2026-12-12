@@ -1,0 +1,123 @@
+{
+  "dataset_name": "AquaPulse Bengaluru Demo Dataset",
+  "data_type": "SIMULATED_DEMO_DATA",
+  "locations": [
+    {
+      "id": "BLR001",
+      "zone": "Whitefield",
+      "latitude": 12.9698,
+      "longitude": 77.7500,
+      "severity": "Critical",
+      "pressure_bar": 2.8,
+      "peak_frequency_hz": 1200,
+      "estimated_daily_loss_litres": 8500,
+      "sinkhole_risk_score": 78,
+      "sinkhole_risk": "High",
+      "status": "Critical",
+      "spectrum": [12, 18, 25, 72, 95, 68, 42, 25, 16, 10]
+    },
+    {
+      "id": "BLR002",
+      "zone": "Koramangala 4th Block",
+      "latitude": 12.9345,
+      "longitude": 77.6250,
+      "severity": "Minor",
+      "pressure_bar": 3.4,
+      "peak_frequency_hz": 900,
+      "estimated_daily_loss_litres": 2200,
+      "sinkhole_risk_score": 32,
+      "sinkhole_risk": "Low",
+      "status": "Monitoring",
+      "spectrum": [15, 22, 65, 48, 30, 24, 18, 14, 11, 8]
+    },
+    {
+      "id": "BLR003",
+      "zone": "Indiranagar 100 Feet Road",
+      "latitude": 12.9784,
+      "longitude": 77.6408,
+      "severity": "None",
+      "pressure_bar": 4.1,
+      "peak_frequency_hz": 700,
+      "estimated_daily_loss_litres": 0,
+      "sinkhole_risk_score": 8,
+      "sinkhole_risk": "Low",
+      "status": "Normal",
+      "spectrum": [14, 16, 18, 15, 17, 16, 14, 13, 12, 11]
+    },
+    {
+      "id": "BLR004",
+      "zone": "Jayanagar 4th Block",
+      "latitude": 12.9250,
+      "longitude": 77.5838,
+      "severity": "Minor",
+      "pressure_bar": 3.2,
+      "peak_frequency_hz": 1500,
+      "estimated_daily_loss_litres": 3100,
+      "sinkhole_risk_score": 40,
+      "sinkhole_risk": "Moderate",
+      "status": "Dispatched",
+      "spectrum": [10, 14, 20, 28, 55, 82, 60, 35, 20, 12]
+    },
+    {
+      "id": "BLR005",
+      "zone": "Hebbal Flyover",
+      "latitude": 13.0358,
+      "longitude": 77.5970,
+      "severity": "Critical",
+      "pressure_bar": 2.5,
+      "peak_frequency_hz": 1800,
+      "estimated_daily_loss_litres": 12000,
+      "sinkhole_risk_score": 88,
+      "sinkhole_risk": "High",
+      "status": "Critical",
+      "spectrum": [8, 12, 18, 25, 38, 65, 98, 75, 42, 20]
+    },
+    {
+      "id": "BLR006",
+      "zone": "Silk Board Junction",
+      "latitude": 12.9177,
+      "longitude": 77.6233,
+      "severity": "None",
+      "pressure_bar": 3.8,
+      "peak_frequency_hz": 1100,
+      "estimated_daily_loss_litres": 0,
+      "sinkhole_risk_score": 12,
+      "sinkhole_risk": "Low",
+      "status": "Normal",
+      "spectrum": [18, 20, 17, 19, 16, 18, 15, 17, 14, 13]
+    },
+    {
+      "id": "BLR007",
+      "zone": "Malleshwaram 8th Cross",
+      "latitude": 13.0035,
+      "longitude": 77.5700,
+      "severity": "Minor",
+      "pressure_bar": 3.1,
+      "peak_frequency_hz": 700,
+      "estimated_daily_loss_litres": 1800,
+      "sinkhole_risk_score": 28,
+      "sinkhole_risk": "Low",
+      "status": "Monitoring",
+      "spectrum": [12, 58, 42, 30, 22, 18, 16, 14, 12, 10]
+    },
+    {
+      "id": "BLR008",
+      "zone": "HSR Layout Sector 2",
+      "latitude": 12.9116,
+      "longitude": 77.6440,
+      "severity": "None",
+      "pressure_bar": 4.3,
+      "peak_frequency_hz": 1300,
+      "estimated_daily_loss_litres": 0,
+      "sinkhole_risk_score": 5,
+      "sinkhole_risk": "Low",
+      "status": "Normal",
+      "spectrum": [13, 15, 14, 16, 15, 14, 16, 13, 12, 11]
+    }
+  ],
+  "spectrum_frequency_bins_hz": [
+    500, 700, 900, 1100, 1300,
+    1500, 1700, 1900, 2100, 2300
+  ],
+  "disclaimer": "All readings are simulated demo data, not real municipal measurements or validated leak predictions."
+}
