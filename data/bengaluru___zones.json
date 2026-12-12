@@ -2,7 +2,7 @@
   "dataset_name": "AquaPulse Bengaluru Demo Dataset",
   "data_type": "SIMULATED_DEMO_DATA",
   "locations": 
-   [
+[
   {
     "id": 1,
     "zone_name": "Whitefield",
@@ -139,6 +139,4 @@
       "amplitudes": [20, 24, 12, 6, 5, 5, 4, 4, 3, 3]
     }
   }
-]
-  "disclaimer": "All readings are simulated demo data, not real municipal measurements or validated leak predictions."
-}
+]}
